@@ -51,6 +51,12 @@ func SetApiRouter(router *gin.Engine) {
 		apiRouter.POST("/waffo/webhook", controller.WaffoWebhook)
 		//apiRouter.POST("/waffo-pancake/webhook", controller.WaffoPancakeWebhook)
 
+		dreamboxRechargeRoute := apiRouter.Group("/internal/dreambox/native-recharge")
+		dreamboxRechargeRoute.Use(middleware.DreamboxNativeRechargeAuth())
+		{
+			dreamboxRechargeRoute.POST("/redeem", controller.DreamboxNativeRechargeRedeem)
+		}
+
 		// Universal secure verification routes
 		apiRouter.POST("/verify", middleware.UserAuth(), middleware.CriticalRateLimit(), controller.UniversalVerify)
 
